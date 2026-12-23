@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9
+
+- Bundle the guide so a Community Plugins install or update opens the current instructions even if an older guide remains on disk.
+- Add Windows desktop Obsidian 1.16.2 to the supported versions. Keep the existing graph checks and saved preferences. Other 1.16 releases remain blocked.
+
 ## 0.1.8
 
 - First stable release. Adds Windows desktop support for Obsidian 1.15.1. Retains Windows desktop compatibility with Obsidian 1.14.4, 1.14.5, and 1.15.0.

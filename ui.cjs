@@ -2,8 +2,7 @@
 // Controls live above the existing native graph canvas. Text fields are drafts.
 'use strict';
 const { Modal, SuggestModal, PluginSettingTab, Setting, MarkdownRenderer } = require('obsidian'),
-  fs = require('node:fs'),
-  path = require('node:path'),
+  guide = require('./GUIDE.md'),
   C = require('./config.cjs');
 // Close owned dialogs on plugin unload; never leave stale controls live.
 function ownModal(plugin, modal) {
@@ -195,11 +194,7 @@ class Guide extends Modal {
     this.contentEl.style.maxHeight = '70vh';
     this.contentEl.style.overflow = 'auto';
     try {
-      const p = path.join(this.plugin.directory, 'GUIDE.md'),
-        st = fs.lstatSync(p);
-      if (!st.isFile() || st.isSymbolicLink() || st.size > 100000)
-        throw Error('Guide file refused');
-      await MarkdownRenderer.render(this.app, fs.readFileSync(p, 'utf8'), this.contentEl, '', this);
+      await MarkdownRenderer.render(this.app, guide, this.contentEl, '', this);
     } catch (e) {
       this.contentEl.textContent = 'Guide unavailable: ' + e.message;
     }

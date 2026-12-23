@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible Graph Views beta problem.
+description: Report a reproducible Graph Views problem.
 body:
   - type: markdown
     attributes:

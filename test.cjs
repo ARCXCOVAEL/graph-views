@@ -362,6 +362,10 @@ for (const [version, accepted] of [
   ['1.15.0', true],
   ['1.15.1', true],
   ['1.15.2', false],
+  ['1.16.0', false],
+  ['1.16.1', false],
+  ['1.16.2', true],
+  ['1.16.3', false],
 ])
   check('Entry point ' + (accepted ? 'admits verified ' : 'refuses unverified ') + version, () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'graph-views-version-')),
@@ -467,6 +471,45 @@ try {
     windowsHide: true,
   });
   assert.equal(built.status, 0);
+  for (const stale of [false, true]) {
+    check('Bundled guide with ' + (stale ? 'stale' : 'missing') + ' external guide', () => {
+      const dir = path.join(packageRoot, stale ? 'update' : 'clean');
+      const installed = path.join(dir, '.obsidian', 'plugins', 'graph-views');
+      fs.mkdirSync(installed, { recursive: true });
+      for (const name of ['main.js', 'manifest.json'])
+        fs.copyFileSync(path.join(out, name), path.join(installed, name));
+      const external = path.join(installed, 'GUIDE.md');
+      if (stale) fs.writeFileSync(external, '# Graph Views beta guide');
+      let rendered, show;
+      class Modal {
+        constructor() { this.contentEl = { style: {} }; }
+        setTitle() {}
+        open() { void this.onOpen(); }
+      }
+      class Plugin {
+        addCommand(cmd) { if (cmd.id === 'open-guide') show = cmd.callback; }
+        addSettingTab() {}
+      }
+      const api = {
+        Modal, SuggestModal: Modal, Plugin, PluginSettingTab: class {}, Notice: class {},
+        apiVersion: 'unverified',
+        MarkdownRenderer: { render(app, text) { rendered = text; } },
+      };
+      const mod = { exports: {} };
+      vm.runInNewContext(fs.readFileSync(path.join(installed, 'main.js'), 'utf8'), {
+        module: mod, require: (id) => id === 'obsidian' ? api : require(id),
+      });
+      const plugin = new mod.exports();
+      plugin.manifest = JSON.parse(fs.readFileSync(path.join(installed, 'manifest.json')));
+      plugin.app = { vault: { configDir: '.obsidian', adapter: { getBasePath: () => dir } } };
+      plugin.onload();
+      show();
+      assert.equal(rendered, fs.readFileSync(path.join(out, 'GUIDE.md'), 'utf8'));
+      assert.ok(rendered.includes('Version ' + plugin.manifest.version + '.'));
+      if (stale) assert.equal(fs.readFileSync(external, 'utf8'), '# Graph Views beta guide');
+      else assert.equal(fs.existsSync(external), false);
+    });
+  }
   check('Release gate independently binds the package to this source', () => {
     const result = cp.spawnSync(
       process.execPath,

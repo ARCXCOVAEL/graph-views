@@ -14,13 +14,17 @@ Shift-click to select nodes, trace existing connections, fold Structure branches
 
 ## Compatibility
 
-Version **0.1.8** was native-tested on **Windows desktop Obsidian 1.14.4, 1.14.5, 1.15.0, and 1.15.1**. It uses undocumented native graph internals and deliberately refuses integration on other versions. Other desktop versions, operating systems and Android/iOS are not validated. The Graph core plugin must be enabled. Native Local Graph is unchanged.
+Version **0.1.9** supports **Windows desktop Obsidian 1.14.4, 1.14.5, 1.15.0, 1.15.1, and 1.16.2**. It uses undocumented native graph internals and deliberately refuses integration on other versions. Other desktop versions, operating systems and Android/iOS are not validated. The Graph core plugin must be enabled. Native Local Graph is unchanged.
+
+Version 0.1.9 targets 1.16.2. Support for the four earlier app versions carries forward from the 0.1.8 Windows tests.
 
 This is an independently developed community addition, not an official Obsidian product. No account, service, network access or other plugin is required.
 
 ## Install Graph Views
 
 ### Community Plugins (recommended)
+
+The Guide button uses the instructions included in the running plugin. Older Markdown files left by a manual installation do not control the in-app guide.
 
 1. Save your work and keep an ordinary vault backup.
 2. In Obsidian, open **Settings → Community plugins → Browse**.
@@ -33,7 +37,7 @@ You can also find Graph Views on its [Community Plugins page](https://community.
 ### Manual installation from GitHub
 
 1. Save your work and close Obsidian. Keep an ordinary vault backup.
-2. Download **Graph-Views-0.1.8.zip** from this product repository's [Releases page](https://github.com/ARCXCOVAEL/graph-views/releases).
+2. Download **Graph-Views-0.1.9.zip** from this product repository's [Releases page](https://github.com/ARCXCOVAEL/graph-views/releases).
 3. Extract its `graph-views` folder into your vault's `.obsidian/plugins/` directory.
 4. Reopen Obsidian and enable **Graph Views** under Settings → Community plugins.
 5. Open the native Graph view. The Graph Views toolbar appears above the existing canvas. Choose a root note to try Focused Writing or Structure.

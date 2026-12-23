@@ -8,6 +8,12 @@ const fs = require('node:fs'),
 if (!out || !path.isAbsolute(out) || fs.existsSync(out))
   throw Error('Use a new absolute output directory');
 fs.mkdirSync(out, { recursive: true });
+// Community installs receive the bundle and manifest without the manual ZIP's guide.
+const guidePath = path.join(__dirname, 'GUIDE.md'),
+  stat = fs.lstatSync(guidePath);
+if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 100000)
+  throw Error('Guide file refused');
+const guide = fs.readFileSync(guidePath, 'utf8');
 const modules = ['projection', 'config', 'storage', 'runtime', 'ui', 'main'],
   body = modules
     .map(
@@ -20,6 +26,7 @@ const modules = ['projection', 'config', 'storage', 'runtime', 'ui', 'main'],
     .join(',\n'),
   bundle =
     "'use strict';const factories={\n" +
+    '"./GUIDE.md":function(module){module.exports=' + JSON.stringify(guide) + ';},\n' +
     body +
     "\n},cache={};function local(id){if(!Object.hasOwn(factories,id))return require(id);if(cache[id])return cache[id].exports;const m={exports:{}};cache[id]=m;factories[id](m,m.exports,local);return m.exports;}module.exports=local('./main.cjs');\n";
 fs.writeFileSync(path.join(out, 'main.js'), bundle, { flag: 'wx' });
