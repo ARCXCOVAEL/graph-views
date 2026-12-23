@@ -6,7 +6,7 @@ Graph Views is published and maintained by **ARCXCOVAEL LLC**. Current distribut
 
 The distributable bundles the six Graph Views runtime modules. No third-party library, Obsidian application code, model, network service or dependency download is included. The host provides the Obsidian plugin API and Node.js standard library. Those host products retain their own terms and marks; using their APIs does not transfer their ownership.
 
-The scoped source-origin check found no copied third-party runtime module in this bundle. This is not a legal ownership determination or a patent clearance opinion.
+No copied third-party runtime module was identified in this bundle. This is not a legal ownership determination or a patent clearance opinion.
 
 ## Retained historical MIT notice
 

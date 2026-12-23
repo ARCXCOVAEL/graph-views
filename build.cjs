@@ -4,10 +4,13 @@
 const fs = require('node:fs'),
   path = require('node:path'),
   crypto = require('node:crypto'),
-  out = process.argv[2];
-if (!out || !path.isAbsolute(out) || fs.existsSync(out))
-  throw Error('Use a new absolute output directory');
-fs.mkdirSync(out, { recursive: true });
+  community = process.argv.length === 3 && process.argv[2] === '--community',
+  out = community ? __dirname : process.argv[2];
+if (!community) {
+  if (!out || !path.isAbsolute(out) || fs.existsSync(out))
+    throw Error('Use a new absolute output directory');
+  fs.mkdirSync(out, { recursive: true });
+}
 // Community installs receive the bundle and manifest without the manual ZIP's guide.
 const guidePath = path.join(__dirname, 'GUIDE.md'),
   stat = fs.lstatSync(guidePath);
@@ -30,6 +33,8 @@ const modules = ['projection', 'config', 'storage', 'runtime', 'ui', 'main'],
     body +
     "\n},cache={};function local(id){if(!Object.hasOwn(factories,id))return require(id);if(cache[id])return cache[id].exports;const m={exports:{}};cache[id]=m;factories[id](m,m.exports,local);return m.exports;}module.exports=local('./main.cjs');\n";
 fs.writeFileSync(path.join(out, 'main.js'), bundle, { flag: 'wx' });
+// A clean Community build needs only the bundle beside the existing manifest.
+if (community) return;
 for (const n of ['manifest.json', 'README.md', 'GUIDE.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md'])
   fs.copyFileSync(path.join(__dirname, n), path.join(out, n));
 const sums = fs

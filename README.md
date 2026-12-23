@@ -16,7 +16,7 @@ Shift-click to select nodes, trace existing connections, fold Structure branches
 
 Version **0.1.9** supports **Windows desktop Obsidian 1.14.4, 1.14.5, 1.15.0, 1.15.1, and 1.16.2**. It uses undocumented native graph internals and deliberately refuses integration on other versions. Other desktop versions, operating systems and Android/iOS are not validated. The Graph core plugin must be enabled. Native Local Graph is unchanged.
 
-Version 0.1.9 targets 1.16.2. Support for the four earlier app versions carries forward from the 0.1.8 Windows tests.
+Support for the four earlier versions carries forward from the 0.1.8 Windows release.
 
 This is an independently developed community addition, not an official Obsidian product. No account, service, network access or other plugin is required.
 
@@ -54,7 +54,7 @@ Plugin settings can reveal note paths. Review diagnostics before posting them; d
 
 ## Current limits
 
-The three global views share mode/settings; selection and temporary traces belong to each pane. Large graphs can still be expensive. Native graph controls retain their immediate-query behavior. Graph-side editing of actual note links and mobile support are future work. Another person's installation, readability and interaction feedback are still needed.
+Global graph panes share modes and settings. Each pane keeps its own selection and temporary traces. Large graphs can still be expensive. Native graph controls apply queries immediately. Edit note links in the original notes.
 
 Disable Graph Views to restore native graph behavior, retaining its settings for recovery. Keep it disabled when upgrading Obsidian until that version is explicitly verified.
 
@@ -62,6 +62,4 @@ Disable Graph Views to restore native graph behavior, retaining its settings for
 
 The source for Graph Views is provided in this repository under the [Mozilla Public License 2.0](LICENSE). Distributed changes to covered files must meet the MPL's source-availability requirements; private modifications do not require publication. See [retained notices and dependencies](THIRD_PARTY_NOTICES.md).
 
-Build without downloads using Node.js 22 or later: `node test.cjs`, then `node build.cjs /absolute/path/to/new-output`. See [development](DEVELOPING.md) and [contributing](CONTRIBUTING.md).
-
-Compatibility acceptance covers Windows only. Other operating systems remain unvalidated.
+Build with Node.js 22 or later. The [build instructions](DEVELOPING.md) cover both the Community bundle and the manual package. See [contributing](CONTRIBUTING.md) to report an issue or propose changes.

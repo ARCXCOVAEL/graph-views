@@ -1,6 +1,9 @@
 name: Feature request
 description: Suggest an improvement to the existing native graph workflow.
 body:
+  - type: markdown
+    attributes:
+      value: Use fictional notes and links. Redact paths and screenshots. Keep vaults, settings, credentials and private logs out of your request.
   - type: textarea
     id: need
     attributes:

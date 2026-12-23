@@ -1,0 +1,9 @@
+{
+  "name": "graph-views",
+  "version": "0.1.9",
+  "license": "MPL-2.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs --community"
+  }
+}

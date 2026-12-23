@@ -28,4 +28,4 @@ body:
     id: recovery
     attributes:
       label: Recovery and other graph plugins
-      description: Does disabling Graph Views restore native behavior? Which other graph plugins are enabled?
+      description: Does disabling Graph Views restore native behavior? Mention a relevant plugin conflict only if you can share it safely.
